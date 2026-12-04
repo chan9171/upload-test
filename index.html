@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="업로더" id="appTitle">
+<meta name="apple-mobile-web-app-title" content="워크로더" id="appTitle">
 <style>
 :root{--bg:#f2f2f7;--card:#fff;--text:#000;--sub:#8e8e93;--line:#c6c6c8;--blue:#007aff;--red:#ff3b30;--green:#34c759;--fill:#e5e5ea;--bar:rgba(249,249,249,.88)}
 @media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--text:#fff;--sub:#8e8e93;--line:#38383a;--blue:#0a84ff;--red:#ff453a;--green:#30d158;--fill:#2c2c2e;--bar:rgba(22,22,24,.88)}}
@@ -136,7 +136,7 @@ const LONG_EDGE = 1920, QUALITY = 0.85;  // 네이버 블로그용 크기 (긴 �
 const KEEP_UNDER = 1.5 * 1024 * 1024;    // 이미 작은 JPEG 는 다시 압축하지 않는다
 const PARALLEL = 2;                      // 한 작업 안에서 동시에 올리는 사진 수
 const PARALLEL_SMALL = 3;                // 사진이 작을 땐(평균 2MB 미만) 동시에 더 많이 올린다
-const BUILD = '2026-11-11-d';            // 화면을 고칠 때마다 바꾼다. 앱이 열릴 때 이 값이 다르면 새 화면을 자동으로 다시 불러온다
+const BUILD = '2026-12-02-a';            // 화면을 고칠 때마다 바꾼다. 앱이 열릴 때 이 값이 다르면 새 화면을 자동으로 다시 불러온다
 const TYPES = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', heic: 'image/heic', heif: 'image/heif' };
 const $ = id => document.getElementById(id);
 const token = new URLSearchParams(location.search).get('t') || '';
@@ -450,10 +450,10 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ---------- 홈 화면 앱 정보와 시작 ----------
-// 홈 화면에 추가할 때 쓸 앱 이름("업체명 업로더")과 설치 정보. 시작 주소에 업체 토큰이 그대로 들어간다
+// 홈 화면에 추가할 때 쓸 앱 이름("워크로더")과 설치 정보. 시작 주소에 업체 토큰이 그대로 들어간다
 function setApp(name) {
-  const title = name + ' 업로더';
-  document.title = title;
+  const title = '워크로더';
+  document.title = title + ' · ' + name;
   $('appTitle').content = title;
   const abs = f => new URL(f, location.href).href;
   const m = { name: title, short_name: title, start_url: location.href, scope: new URL('./', location.href).href, display: 'standalone',
